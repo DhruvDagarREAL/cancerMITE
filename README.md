@@ -15,6 +15,8 @@ I build this due to india lack of medical knowledge,as its nto common to have a 
 * **Base Model:** DenseNet121 (pre-trained convolutional neural network)
 * **Approach:** Transfer Learning (fine-tuned for binary/multi-class image classification)
 
+## AI use
+I used AI as an helper not as main builder,AI helped in problem solving (like what should loop be) and more things
 
 
 
