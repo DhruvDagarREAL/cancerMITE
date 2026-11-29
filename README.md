@@ -1,6 +1,6 @@
 # cancerMITE
 
-Machine Intelligence Tumor Explorer — A lightweight deep learning model using DenseNet121 and transfer learning to detect cancer patterns in medical images. Built at 14 for learning &amp; research (not for clinical use) This model saves pictures you used in the location of project you can do that without saving images as per the "How to use" section.
+Machine Intelligence Tumor Explorer — A lightweight deep learning model using DenseNet121 and transfer learning to detect cancer patterns in medical images. Built at 14 for learning &amp; research (not for clinical use) This model saves pictures you used in the location of project you can do that without saving images as per the "How to use" section(or simple Grad cam).
 ## why i build this
 I build this due to india lack of medical knowledge,as its nto common to have a regular checkup so i made this an AI that detects skin cancer (this is not official and individuals should go to an real doctor for checkup)   
 
