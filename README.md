@@ -2,6 +2,13 @@
 
 This project implements skin cancer detection using DenseNet architecture. The model can inspect individual or multiple ISIC dataset images and generate Grad-CAM visualizations.
 
+## why i build this?
+I build this project as in india there is a massive problem,people often dont go to regular checkup especially for cancer as people have a mindset that doctors or checkup are when we are sick or almost sick. As india has a massive internet users so this was made to test at home
+(THIS IS NOT MEDICAL GRADE SO CONSULT TO REAL DOCTOR INSTEAD OF THIS)
+
+## Dataset used
+Skin Cancer MNIST: HAM10000 (https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000)
+
 ## How to Run
 
 ### Run a Single Image
