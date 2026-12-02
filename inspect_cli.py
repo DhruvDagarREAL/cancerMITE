@@ -7,7 +7,7 @@ import pandas as pd
 import tensorflow as tf
 from tensorflow.keras.applications import densenet
 
-# all libs
+# all libs that are needed for it to work
 
 MODEL_PATH = "best_densenet_overnight.keras"
 DATASET_DIR = "Dataset" if os.path.isdir("Dataset") else "."
@@ -27,7 +27,7 @@ def load_metadata_map() -> dict:
 
 
 def resolve_image_path(query: str) -> str:
-  # works whether you pass a full path or just ISIC_0024335
+  # works whether you pass a full path or or just nam eetc 
   if os.path.isfile(query):
     return query
   stem = os.path.splitext(os.path.basename(query))[0]
@@ -42,7 +42,7 @@ def resolve_image_path(query: str) -> str:
 
 
 def find_last_conv_layer(model: tf.keras.Model) -> str:
-  # find last conv layer for grad-cam (even inside nested DenseNet)
+  # find last conv layer for grad-cam(its like an heatmap looking thing that shows what AI is looking at)
   for layer in reversed(model.layers):
     if isinstance(layer, tf.keras.Model):
       for sub in reversed(layer.layers):
@@ -151,7 +151,7 @@ def inspect_one(
   orig_rgb = tf.cast(tf.clip_by_value(resized, 0, 255), tf.uint8).numpy()
   prep = densenet.preprocess_input(tf.cast(resized, tf.float32))
 
-  # 4x TTA: normal, h-flip, v-flip, rot90
+  # 4x TTA
   views = tf.stack([
       prep,
       tf.image.flip_left_right(prep),
@@ -171,13 +171,13 @@ def inspect_one(
       else ("Benign (0)" if dx in ["nv", "bkl", "df", "vasc"] else "Unknown")
   )
 
-  # user-friendly verdict + % score
+  # tells user what its like (cancerour or not ) and by confidence level too
   is_pos = tta_prob >= cutoff
   verdict = "Cancerous / Pre-cancerous group (1)" if is_pos else "Benign group (0)"
   strength_pct = tta_prob * 100.0 if is_pos else (1.0 - tta_prob) * 100.0
   near_edge = " [NEAR CUTOFF]" if abs(tta_prob - cutoff) < 0.12 else ""
 
-  # save before/after pic in project folder if --save-cam is used
+  # saves pic if asked
   saved_msg = ""
   if save_cam:
     combined = make_before_after_image(orig_rgb, overlay)
@@ -187,7 +187,7 @@ def inspect_one(
     )
     saved_msg = f"\n  Saved Image   : {out_path}"
 
-  # print user stuff first, then dev details
+  # print user stuff first then stuff for testing
   print("=" * 64)
   print(f"[USER SUMMARY]  {img_id}")
   print(f"  Result        : {verdict}{near_edge}")
@@ -204,7 +204,7 @@ def inspect_one(
 
 
 def main():
-  # cli flags and args
+  
   parser = argparse.ArgumentParser(
       description="Terminal 4x TTA + Grad-CAM inspector"
   )
