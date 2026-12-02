@@ -1,10 +1,9 @@
-# Virtual environment
+# virtual enviroments for my lib
 venv/
 
-# Dataset files
+# dataset files(in README.md)
 Dataset/
 
-# Python bytecode cache
 __pycache__/
 
 # Compiled Python files
@@ -13,11 +12,11 @@ __pycache__/
 # Jupyter notebook checkpoints
 .ipynb_checkpoints/*
 
-# Generated output files
+# output files
 *_before_after.jpg
 *_gradcam.jpg
 
-# Large Keras weights - place locally instead of pushing to GitHub
+# it was na big model so github dotn allowed to push 
 *.keras
 
 # Note: best_densenet_overnight.keras (~83.8 MB) should be placed locally
