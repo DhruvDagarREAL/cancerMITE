@@ -2,3 +2,4 @@ numpy
 pandas
 tensorflow
 matplotlib
+(Dataset details in README.md)
